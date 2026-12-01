@@ -1,5 +1,5 @@
 {
-  "version": "11.4",
+  "version": "11.5",
   "changelog": [],
   "categories": [
     {
@@ -286,7 +286,7 @@
         {
           "id": "mwvtut7rot8lk",
           "title": "",
-          "content": "curl -s “https://install.iviva.com/4.13.2/b4885b9f-6019-4bc5-973b-95334a59925b” | sudo UPGRADE=1 bash",
+          "content": "curl -s \"https://install.iviva.com/5.1.2/b4885b9f-6019-4bc5-973b-95334a59925b\" | sudo UPGRADE=1 bash",
           "type": "cmd",
           "img": ""
         }
@@ -336,7 +336,7 @@
         {
           "id": "mwn9s2c1iwzjn",
           "title": "",
-          "content": "curl -v “https://install.iviva.com/v5-rc4/d94fc3bf-9dfe-40e2-9395-4166c8896a45” | sudo bash",
+          "content": "curl -v \"https://install.iviva.com/v5-rc4/d94fc3bf-9dfe-40e2-9395-4166c8896a45\" | sudo bash",
           "type": "cmd",
           "img": ""
         }
@@ -7746,6 +7746,10 @@
         {
           "label": "All Widget Builds",
           "url": "http://source.iviva.com/EutechDevelopers/all-widget-builds"
+        },
+        {
+          "label": "Hypervisor Apps - V4-V5",
+          "url": "http://source.iviva.com/EutechDevelopers/dt-hypervisor-working-files"
         }
       ],
       "langTag": "",
@@ -7996,7 +8000,7 @@
         },
         {
           "label": "IBMS Binaries",
-          "url": "https://drive.google.com/drive/folders/1xn80AF3sSt85njycGvz-cAKe4wAQMeyi"
+          "url": "https://drive.google.com/drive/u/0/folders/1a7ulmnIFL3PP9VaIM8ZC0vDnO_QiRyUL"
         },
         {
           "label": "Point Discover Tool",
@@ -8009,7 +8013,8 @@
       ],
       "related": [],
       "langTag": "",
-      "output": ""
+      "output": "",
+      "relatedWidgets": []
     },
     {
       "id": "mqrz25yk6znxw",
@@ -10098,6 +10103,59 @@
       "code": "username: admin\npassword: iviva@123\nip: 255.255.255.255\nmongo port: 27017\nmongo db: 3d-models\n\nmongodb://admin:iviva%40123@255.255.255.225:27017/3d-models",
       "output": "",
       "catId": "mqi0i285jpnl0",
+      "img": "",
+      "links": [],
+      "langTag": "",
+      "related": [],
+      "relatedWidgets": []
+    },
+    {
+      "id": "mwx80iob5odn2",
+      "title": "SDUtil Error",
+      "desc": "",
+      "error": "Windows services of Iviva Wont start because of SDUtil Error",
+      "solution": "Turn off Smart App Control\nIf this is your own development PC and you trust the application:\n1. Open Windows Security.\n2. Select App & browser control.\n3. Select Smart App Control settings.\n4. Select Off.\n5. Confirm the change.\n6. Restart Windows.\n7. Run your application again.",
+      "code": "Windows services of Iviva Wont start because of SDUtil Error",
+      "catId": "mqly4dz7etror",
+      "img": "",
+      "links": [],
+      "langTag": "",
+      "related": [],
+      "relatedWidgets": []
+    },
+    {
+      "id": "mx4bkybqox9hn",
+      "title": "SQL Database File Paths",
+      "desc": "",
+      "code": "SELECT\n    DB_NAME(database_id) AS DatabaseName,\n    name AS LogicalFileName,\n    physical_name,\n    state_desc\nFROM sys.master_files\nWHERE database_id = DB_ID('nssquare');",
+      "output": "DatabaseName\tLogicalFileName\tphysical_name\tstate_desc\nnssquare\tsmartfm\t/var/opt/mssql/data/nssquare.mdf\tONLINE\nnssquare\tsmartfm_log\t/var/opt/mssql/data/nssquare_log.ldf\tONLINE",
+      "catId": "mqly4dz764hce",
+      "img": "",
+      "links": [],
+      "langTag": "",
+      "related": [],
+      "relatedWidgets": []
+    },
+    {
+      "id": "mx4blxgptw5hk",
+      "title": "Check SQL Server error logs",
+      "desc": "",
+      "code": "EXEC xp_readerrorlog 0, 1, N'Error';",
+      "output": "2026-11-23 10:40:38.210\tServer\tLogging SQL Server messages in file '/var/opt/mssql/log/errorlog'.",
+      "catId": "mqly4dz764hce",
+      "img": "",
+      "links": [],
+      "langTag": "",
+      "related": [],
+      "relatedWidgets": []
+    },
+    {
+      "id": "mx4bmm3gkm9rv",
+      "title": "Check the database status",
+      "desc": "",
+      "code": "SELECT\n    name,\n    state_desc,\n    recovery_model_desc\nFROM sys.databases\nWHERE state_desc = 'RECOVERY_PENDING';",
+      "output": "name\tstate_desc\trecovery_model_desc\nnssquare\tRECOVERY_PENDING\tSIMPLE\nbukittimah\tRECOVERY_PENDING\tSIMPLE\nunionsquare\tRECOVERY_PENDING\tSIMPLE\nhealthcare\tRECOVERY_PENDING\tFULL",
+      "catId": "mqly4dz764hce",
       "img": "",
       "links": [],
       "langTag": "",
