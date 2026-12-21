@@ -1,5 +1,5 @@
 {
-  "version": "11.6",
+  "version": "11.7",
   "changelog": [],
   "categories": [
     {
@@ -222,6 +222,181 @@
     }
   ],
   "commands": [
+    {
+      "id": "mxx12w0veuhqy",
+      "title": "UMS Meter Hierarchy Tree Installation",
+      "desc": "Installing for a Offline Server, Mongo DB is another Server, Installing UMS-Heirarchy to App Server, and npm and node are not installed in the app server",
+      "code": "",
+      "catId": "mr4q4cq3nxa6a",
+      "img": "",
+      "images": [],
+      "files": [],
+      "links": [
+        {
+          "label": "ChatGPT Reference",
+          "url": "https://chatgpt.com/c/6b28b62a-463c-83ec-b5b2-e9534996b6f3"
+        },
+        {
+          "label": "Download Node JS link",
+          "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz?utm_source=chatgpt.com"
+        },
+        {
+          "label": "Download SHA256 checksums",
+          "url": "https://nodejs.org/dist/v22.24.0/SHASUMS256.txt?utm_source=chatgpt.com"
+        },
+        {
+          "label": "Windows Node JS Link",
+          "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-x64.msi?utm_source=chatgpt.com"
+        }
+      ],
+      "steps": [
+        {
+          "id": "mxx07c9cnkcg7",
+          "title": "Prepare files on Windows 10",
+          "content": "Run in Powershell\n=======================\n$work = \"C:\\ums-api-offline\"\n\nNew-Item -ItemType Directory -Force -Path $work",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0l41a5c907",
+          "title": "Copy your uploaded ums-hierarchy-api.zip into your Windows Downloads folder.",
+          "content": "$projectZip = \"$env:USERPROFILE\\Downloads\\ums-hierarchy-api.zip\"\n\nTest-Path $projectZip",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0nvvn8et3t",
+          "title": "Extract it:",
+          "content": "Expand-Archive -LiteralPath $projectZip -DestinationPath $work -Force\n\nOutput:\nC:\\ums-api-offline\\ums-hierarchy-api",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0on3y5d762",
+          "title": "Download Node.js for Linux",
+          "content": "We need the Linux version, not the Windows version, because the target machine is Ubuntu.\n\nDownload Node.js 22.24.0 LTS for Linux x64.\n\nSave the file into:\nC:\\ums-api-offline",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0p3l0w2mtt",
+          "title": "Download SHA256 checksums",
+          "content": "Check the links in Reference Links below",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0qppo1dqew",
+          "title": "Install Node.js on Windows temporarily",
+          "content": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-x64.msi?utm_source=chatgpt.com\n\nWindows Installer",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0rrq9qargc",
+          "title": "Install the MongoDB driver into your project",
+          "content": "In Powershell:\n\ncd C:\\ums-api-offline\\ums-hierarchy-api\n\nnpm install --omit=dev --omit=optional --no-audit --no-fund\n\nnpm ls --omit=dev\n",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0szsg4grwq",
+          "title": "Package everything for the USB drive",
+          "content": "cd C:\\ums-api-offline\n\nYour folder should now contain:\nC:\\ums-api-offline\\\n    node-v22.24.0-linux-x64.tar.xz\n    SHASUMS256.txt\n    ums-hierarchy-api\\\n        server.js\n        package.json\n        package-lock.json\n        node_modules\\\n        src\\\n        ums-hierarchy-api.service\n        ums-hierarchy-api.env.example",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0tssuzmnq0",
+          "title": "Check the files in powershell",
+          "content": "Test-Path \".\\node-v22.24.0-linux-x64.tar.xz\"\nTest-Path \".\\ums-hierarchy-api\\node_modules\\mongodb\"\n\nBoth should return True.",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0uaz88dl5u",
+          "title": "Install on Ubuntu 24.04 Offline Server",
+          "content": "Copy the USB package to Ubuntu App Server",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0v50mquh5p",
+          "title": "Install Node.js on Ubuntu",
+          "content": "cd ~/ums-api-offline\n\ngrep \"node-v22.24.0-linux-x64.tar.xz\" SHASUMS256.txt | sha256sum -c -\n\nExpected Output:\nnode-v22.24.0-linux-x64.tar.xz: OK",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0vx5kgckf6",
+          "title": "Now extract Node.js:",
+          "content": "sudo tar -xJf node-v22.24.0-linux-x64.tar.xz -C /opt",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0w5o4wnoh7",
+          "title": "Create command links:",
+          "content": "sudo ln -sfn /opt/node-v22.24.0-linux-x64/bin/node /usr/local/bin/node\n\nsudo ln -sfn /opt/node-v22.24.0-linux-x64/bin/npm /usr/local/bin/npm\n\nsudo ln -sfn /opt/node-v22.24.0-linux-x64/bin/npx /usr/local/bin/npx",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0wfxyoo2rl",
+          "title": "Check:",
+          "content": "node -v\nnpm -v",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0wpoklowza",
+          "title": "Check the MongoDB driver:",
+          "content": "ls -lah /var/data/iviva/ums-hierarchy-api/node_modules/mongodb\n\nIf the folder exists, the dependency has been transferred.\nYou do not need to run npm install on Ubuntu.",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx0xpxytg27a",
+          "title": "Configure the database credentials",
+          "content": "sudo cp \\\n  /var/data/iviva/ums-hierarchy-api/ums-hierarchy-api.env.example \\\n  /etc/ums-hierarchy-api.env\n\nsudo nano /etc/ums-hierarchy-api.env\n\nMETERS_MONGO_URI=mongodb://ums_reader:PASSWORD@xxx.xxx.xxx.xxx:27017/ums?authSource=admin\nMETERS_COLLECTION=umsapp_utility_meters\n\nGROUPS_MONGO_URI=mongodb://ums_reader:PASSWORD@xxx.xxx.xxx.xxx:27017/ums?authSource=admin\nGROUPS_COLLECTION=umsapp_meter_groups\n\nCHANGES_MONGO_URI=mongodb://ums_dashboard:PASSWORD@xxx.xxx.xxx.xxx:27017/ums_dashboard?authSource=admin\nCHANGES_COLLECTION=ums_meter_hierarchy_changes\n\nCORS_ORIGINS=*",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx10dgv90fl5",
+          "title": "Protect it:",
+          "content": "sudo chown root:root /etc/ums-hierarchy-api.env\n\nsudo chmod 600 /etc/ums-hierarchy-api.env",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx10oijjl76j",
+          "title": "Configure the systemd service",
+          "content": "sudo cp \\\n  /var/data/iviva/ums-hierarchy-api/ums-hierarchy-api.service \\\n  /etc/systemd/system/ums-hierarchy-api.service\n\n\nsudo nano /etc/systemd/system/ums-hierarchy-api.service\n\nExecStart=/usr/local/bin/node server.js\nEnvironmentFile=/etc/ums-hierarchy-api.env\nEnvironment=PORT=3010\nRestart=on-failure\nRestartSec=5\n\n",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx11pqinyij3",
+          "title": "Start the API",
+          "content": "sudo systemctl daemon-reload\nsudo systemctl enable ums-hierarchy-api\nsudo systemctl start ums-hierarchy-api\nsudo systemctl status ums-hierarchy-api\n\nsudo journalctl -u ums-hierarchy-api -n 50 --no-pager\n",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "mxx12d6g7p5n9",
+          "title": "Test the health endpoint",
+          "content": "curl http://localhost:3010/api/health",
+          "type": "cmd",
+          "img": ""
+        }
+      ],
+      "notes": "",
+      "isGuide": true,
+      "createdAt": 1797842625439,
+      "related": [],
+      "relatedWidgets": []
+    },
     {
       "id": "mww24sbe0zb7k",
       "title": "Reset Navigation",
