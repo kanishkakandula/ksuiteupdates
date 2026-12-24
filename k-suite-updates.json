@@ -1,5 +1,5 @@
 {
-  "version": "11.7",
+  "version": "11.8",
   "changelog": [],
   "categories": [
     {
@@ -223,8 +223,98 @@
   ],
   "commands": [
     {
+      "id": "my15pxp03yifx",
+      "title": "UMS Meter Hierarchy Tree Installation-Online",
+      "desc": "",
+      "code": "",
+      "catId": "mr4q4cq3nxa6a",
+      "img": "",
+      "images": [],
+      "files": [],
+      "links": [],
+      "steps": [
+        {
+          "id": "my15k771m9qpe",
+          "title": "Navigate to the application directory",
+          "content": "cd /var/data/iviva/ums-hierarchy-api",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15l816wx67d",
+          "title": "Install Node.js dependencies",
+          "content": "npm install --omit=dev",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15ln8wmomsa",
+          "title": "Configure database connections",
+          "content": "sudo cp ums-hierarchy-api.env.example /etc/ums-hierarchy-api.env\nsudo nano /etc/ums-hierarchy-api.env\n\nPORT=3010\n\nMETERS_MONGO_URI=mongodb://10.0.0.20:27017/ums\nMETERS_COLLECTION=umsapp_utility_meters\n\nGROUPS_MONGO_URI=mongodb://10.0.0.20:27017/ums\nGROUPS_COLLECTION=umsapp_meter_groups\n\nCHANGES_MONGO_URI=mongodb://10.0.0.21:27017/ums_dashboard\nCHANGES_COLLECTION=ums_meter_hierarchy_changes\n\nCORS_ORIGINS=*",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15m51i4sgy0",
+          "title": "Set secure permissions:",
+          "content": "sudo chown root:root /etc/ums-hierarchy-api.env\nsudo chmod 600 /etc/ums-hierarchy-api.env",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15mvtwga514",
+          "title": "Configure the systemd service",
+          "content": "sudo cp ums-hierarchy-api.service /etc/systemd/system/",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15n0nwt03gr",
+          "title": "Open the installed service file:",
+          "content": "sudo nano /etc/systemd/system/ums-hierarchy-api.service\n\n[Unit]\nDescription=UMS Hierarchy API\nAfter=network.target\n\n[Service]\nType=simple\nWorkingDirectory=/var/data/iviva/ums-hierarchy-api\n\nEnvironmentFile=/etc/ums-hierarchy-api.env\n\nExecStart=/usr/bin/node server.js\n\nRestart=on-failure\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15ndaijvrk6",
+          "title": "Enable and start the service",
+          "content": "sudo systemctl daemon-reload\nsudo systemctl enable ums-hierarchy-api\nsudo systemctl start ums-hierarchy-api\nsudo systemctl status ums-hierarchy-api\n",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15o2m2n4jeu",
+          "title": "Test the API locally",
+          "content": "curl http://localhost:3010/api/health\n\n\n{\n  \"ok\": true\n}",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15oh8uhanga",
+          "title": "Configure nginx (recommended)",
+          "content": "sudo nano /etc/nginx/site-available/ivivaweb\n\nlocation /ums-hierarchy-api/ {\n    proxy_pass http://127.0.0.1:3010/ums-hierarchy-api/;\n\n    proxy_http_version 1.1;\n\n    proxy_set_header Host $host;\n    proxy_set_header X-Real-IP $remote_addr;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n    proxy_set_header X-Forwarded-Proto $scheme;\n}\n\nsudo nginx -t\nsudo systemctl reload nginx",
+          "type": "cmd",
+          "img": ""
+        },
+        {
+          "id": "my15pdq3cnqd4",
+          "title": "Run in browser",
+          "content": "https://YOUR_SERVER/ums-hierarchy-api/api/health",
+          "type": "cmd",
+          "img": ""
+        }
+      ],
+      "notes": "Replace the MongoDB IP addresses with your actual database server IP addresses",
+      "isGuide": true,
+      "createdAt": 1798092283860,
+      "related": [
+        "mxx12w0veuhqy"
+      ],
+      "relatedWidgets": []
+    },
+    {
       "id": "mxx12w0veuhqy",
-      "title": "UMS Meter Hierarchy Tree Installation",
+      "title": "UMS Meter Hierarchy Tree Installation-Offline",
       "desc": "Installing for a Offline Server, Mongo DB is another Server, Installing UMS-Heirarchy to App Server, and npm and node are not installed in the app server",
       "code": "",
       "catId": "mr4q4cq3nxa6a",
